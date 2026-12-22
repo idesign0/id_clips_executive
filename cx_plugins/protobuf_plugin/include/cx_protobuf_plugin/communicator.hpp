@@ -35,6 +35,16 @@
 #include <vector>
 
 #include "clips_ns/clips.h"
+// CLIPS' constant.h defines LHS and RHS as object-like macros (0 and 1), which collide with the
+// template parameter names in protobuf's arena.h ("template <typename LHS, typename RHS>") as soon
+// as a protobuf header follows a CLIPS one -- as protobuf_comm/server.h does two lines below.
+// Neither name is part of the CLIPS API a consumer uses.
+#ifdef LHS
+#  undef LHS
+#endif
+#ifdef RHS
+#  undef RHS
+#endif
 #undef RHS
 #include "protobuf_comm/server.h"
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
